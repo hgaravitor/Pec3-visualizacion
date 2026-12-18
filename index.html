@@ -22,11 +22,12 @@ nav button span{display:inline-block;width:20px;height:20px;line-height:20px;tex
 nav button:hover{color:var(--dk)}
 nav button.on{color:var(--dk);border-bottom-color:var(--acc);font-weight:600}
 nav button.on span{background:var(--acc);color:#fff}
-main{flex:1;display:grid;grid-template-columns:minmax(300px,1fr) 1.7fr;gap:44px;padding:40px 48px 24px;max-width:1280px;width:100%;margin:0 auto;align-items:center}
-.side .kpi{font-size:3.1rem;font-weight:700;color:var(--acc);line-height:1;letter-spacing:-.02em}
+main{flex:1;display:grid;grid-template-columns:minmax(320px,1fr) 1.55fr;gap:44px;padding:32px 48px 24px;max-width:1320px;width:100%;margin:0 auto;align-items:start}
+.chart{position:sticky;top:16px}
+.side .kpi{font-size:2.7rem;font-weight:700;color:var(--acc);line-height:1;letter-spacing:-.02em}
 .side .kpil{font-size:.85rem;color:var(--mut);margin:6px 0 22px}
-.side h1{font-size:1.55rem;line-height:1.2;margin-bottom:14px}
-.side p{font-size:.97rem;line-height:1.5;color:#38434d;margin-bottom:10px}
+.side h1{font-size:1.4rem;line-height:1.2;margin-bottom:14px}
+.side p{font-size:.95rem;line-height:1.52;color:#38434d;margin-bottom:10px}
 .side ul{padding-left:18px;line-height:1.6;color:#38434d}
 .chart{background:#fff;border:1px solid var(--lt);border-radius:8px;padding:20px 22px 12px}
 .chart h2{font-size:1rem;font-weight:600;margin-bottom:2px}
@@ -47,6 +48,7 @@ svg{width:100%;height:auto;display:block}
 .fade{animation:f .35s ease}
 @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (max-width:860px){
+  .chart{position:static}
   .bx{display:none}
   .top{padding:10px 14px 0}
   main{grid-template-columns:1fr;gap:18px;padding:18px 14px}
@@ -60,7 +62,7 @@ svg{width:100%;height:auto;display:block}
 </head>
 <body>
 <div class="top">
-  <div class="brand"><b>PEC3 - Visualización</b> · Harold Yesid Garavito Reyes <span class="bx">· Cancelaciones en dos hoteles de Portugal, 2015-2017</span></div>
+  <div class="brand"><b>PEC3 - Visualización</b> · Harold Yesid Garavito Reyes <span class="bx">· Análisis visual de las reservas de dos hoteles de Portugal (2015-2017)</span></div>
   <nav id="nav"></nav>
 </div>
 <main>
@@ -82,43 +84,57 @@ const D={
 };
 const P=[
  {tab:"Inicio",q:"PEC3 - Visualización · Harold Yesid Garavito Reyes",
-  h:"¿Qué reservas se cancelan y cómo puede anticiparlo un hotel?",
-  p:["Dos hoteles de Portugal, uno de ciudad en Lisboa y un resort en el Algarve, registraron 117.395 reservas con llegada entre julio de 2015 y agosto de 2017. Más de un tercio se canceló.",
-     "Una reserva cancelada bloquea una habitación que a veces ya no se puede vender. Aquí busco qué tienen en común las reservas que se cancelan, para que el hotel pueda actuar antes."],
-  note:"Dirigido a la dirección y al equipo de revenue management de los hoteles.",
-  leer:"cada caja es una etapa de la historia; pulsa una para ir a ella.",draw:cover},
- {tab:"Contexto",n:1,q:"¿Cuánto pesan las cancelaciones?",kpi:"16,7 M€",kpil:"en reservas canceladas en 26 meses (ADR × noches)",
-  h:"Más de una de cada tres reservas se cancela",
-  p:["En total se cancelaron 44.009 reservas (37,5%): 153.757 noches y el 39% del importe reservado. Una parte se revende, pero cada cancelación tardía puede dejar una habitación vacía.","El problema es mayor en el hotel de ciudad."],
-  next:"¿Hay alguna pista, ya en el momento de reservar, de qué reservas acabarán canceladas?",
-  leer:"cada barra es el porcentaje de reservas canceladas en un hotel. La línea discontinua es el total de los dos hoteles.",draw:s1},
- {tab:"Hallazgo",n:2,q:"¿Influye cuánto tiempo antes se reserva?",kpi:"12% → 71%",kpil:"cancelación en el hotel de ciudad, de la última semana a más de un año",
-  h:"Cuanto antes se reserva, más se cancela",
-  p:["En los dos hoteles la línea sube en todos los tramos. Las reservas canceladas se hicieron con una mediana de 113 días de antelación; las que se usaron, con 47.","Tiene lógica: cuanto más falta para la llegada, más tiempo hay para cambiar de planes."],
-  next:"Antes de darlo por bueno, hay que mirar qué tipo de reservas hay en cada tramo.",
-  leer:"en horizontal, días entre la reserva y la llegada, agrupados en tramos. En vertical, el porcentaje de reservas canceladas en cada tramo. Una línea por hotel.",draw:()=>lines("all")},
- {tab:"La duda",n:3,q:"¿Son iguales las reservas de cada tramo?",kpi:"99,4%",kpil:"de las reservas no reembolsables se cancela",
-  h:"Las reservas muy anticipadas suelen ser no reembolsables",
-  p:["Lo esperable sería que quien no recupera el dinero no cancelara, pero aquí se cancelan casi todas. Encaja con bloques de habitaciones que reservan grupos y agencias y luego liberan.","Como pesan cada vez más en los tramos largos, podrían estar inflando la subida de la pantalla anterior."],
-  next:"¿Qué queda si las quitamos?",
-  leer:"cada barra es un tramo de antelación. La parte oscura es el porcentaje de reservas no reembolsables de ese tramo.",draw:s3},
- {tab:"Comprobación",n:4,q:"¿Se mantiene la subida sin las no reembolsables?",kpi:"12% → 43%",kpil:"hotel de ciudad, solo reservas sin depósito",
-  h:"Sí: sin ellas, la subida sigue",
-  p:["La curva baja, sobre todo en los tramos largos, pero sigue subiendo en los dos hoteles.","Una regresión logística que tiene en cuenta hotel, depósito, canal, cliente repetidor y peticiones especiales dice lo mismo: cada 30 días más de antelación multiplican por 1,145 las odds de cancelar."],
-  next:"Durante la exploración apareció otra pista: el país del cliente.",
-  leer:"es el gráfico de la pantalla 2, ahora solo con reservas sin depósito (87% del total). Las líneas discontinuas son las de la pantalla 2.",draw:()=>lines("nod")},
- {tab:"Descarte",n:5,q:"¿Influye el país del cliente?",kpi:"58% → 40%",kpil:"cancelación de residentes en Portugal, sin y con las no reembolsables",
-  h:"El país parecía importar, pero el dato no es fiable",
-  p:["A primera vista los residentes en Portugal cancelan más del doble que el resto. Pero el 97% de las no reembolsables figura como Portugal, y el país suele registrarse en el check-in, al que una reserva cancelada nunca llega.","Sin las no reembolsables la diferencia se reduce mucho. Por eso no lo uso para decidir."],
-  leer:"porcentaje de cancelación de los residentes en Portugal frente al resto, con todas las reservas y solo con las que no tienen depósito.",draw:s5},
- {tab:"Conclusión",n:6,q:"¿Dónde conviene actuar?",kpi:"59%",kpil:"de las cancelaciones viene de reservas hechas con más de 90 días",
-  h:"El riesgo está en las reservas a más de 90 días",
-  p:["Son el 43% de las reservas pero generan el 59% de las cancelaciones. La antelación se conoce desde el primer día, así que el hotel puede usarla para:"],li:["Pedir depósito parcial o reconfirmación a partir de 90 días.","Ajustar el overbooking según la antelación.","Registrar el país al reservar."],
-  leer:"la barra de arriba reparte las reservas según la antelación; la de abajo, las cancelaciones.",draw:s6},
- {tab:"Método",h:"Cómo se hizo y qué límites tiene",p:["Todo el análisis está en el notebook de R de la PEC. Las cifras de esta página salen de su ejecución."],leer:"",draw:method}
+  h:"Análisis visual de las reservas de dos hoteles de Portugal",
+  p:["Este trabajo analiza el conjunto de datos <i>Hotel booking demand</i> (Antonio, Almeida y Nunes, 2019): 117.395 reservas de un hotel de ciudad en Lisboa y de un resort en el Algarve, con fecha de llegada entre julio de 2015 y agosto de 2017. Para cada reserva se sabe, entre otras cosas, cuándo se hizo, para qué fecha, el precio por noche, el tipo de depósito y si el cliente la canceló.",
+     "<b>La pregunta que guía la historia es: ¿qué tienen en común las reservas que los clientes cancelan, y puede el hotel reconocerlas en el momento en que se hace la reserva?</b>",
+     "Importa porque una habitación reservada no se puede vender a otro cliente. Si la reserva se cancela tarde, la habitación puede quedar vacía y el hotel pierde ese ingreso."],
+  note:"Dirigido a la dirección y al equipo de revenue management de los dos hoteles.",
+  leer:"cada caja es una etapa de la historia. Pulsa una para ir directamente a ella, o usa el botón Siguiente.",draw:cover},
+ {tab:"Contexto",n:1,q:"¿Cuántas reservas de los dos hoteles cancelan los clientes?",kpi:"37,5%",kpil:"de las 117.395 reservas fue cancelada por el cliente antes de la llegada",
+  h:"Los clientes cancelan más de una de cada tres reservas",
+  p:["De las 117.395 reservas, 44.009 se cancelaron. En el hotel de ciudad se canceló el 42,2% de sus reservas y en el resort el 28,1%.",
+     "Esas reservas canceladas sumaban 153.757 noches y 16,7 millones de euros (precio medio por noche × noches reservadas), el 39% del importe total reservado en los dos hoteles. No todo se pierde, porque parte de esas habitaciones se vuelve a vender, pero una cancelación de última hora puede dejar una habitación vacía."],
+  next:"Si el hotel supiera qué reservas tienen más riesgo de cancelarse, podría actuar antes. La siguiente pantalla busca una señal que se conozca desde el momento en que se hace la reserva.",
+  leer:"cada barra muestra qué porcentaje de las reservas de ese hotel se canceló. La línea discontinua es el porcentaje de los dos hoteles juntos (37,5%).",draw:s1},
+ {tab:"Hallazgo",n:2,q:"¿Se cancelan más las reservas que se hacen con mucha antelación?",kpi:"12% → 71%",kpil:"reservas canceladas en el hotel de ciudad: hechas en la última semana frente a hechas con más de un año de antelación",
+  h:"Cuanto más tiempo pasa entre la reserva y la llegada, más reservas se cancelan",
+  p:["La antelación es el número de días entre el día en que se hace la reserva y el día de llegada al hotel. He agrupado las reservas en seis tramos de antelación y he calculado qué porcentaje de cada tramo se canceló.",
+     "En el hotel de ciudad se cancela el 12% de las reservas hechas en la última semana y el 71% de las hechas con más de un año. En el resort, del 7% al 47%. En los dos hoteles la cancelación sube en cada tramo. Visto de otra forma, la mitad de las reservas canceladas se hizo con más de 113 días de antelación, y la mitad de las que sí se usaron, con menos de 47.",
+     "Tiene sentido: cuanto más falta para el viaje, más tiempo tiene el cliente para cambiar de planes."],
+  next:"Antes de dar este resultado por bueno, hay que comprobar si las reservas de los distintos tramos son del mismo tipo.",
+  leer:"en el eje horizontal están los tramos de antelación, de menos a más días. En el vertical, el porcentaje de reservas de cada tramo que se canceló. Hay una línea por hotel. La zona sombreada marca las reservas hechas con más de 90 días, que vuelven a aparecer en la conclusión.",draw:()=>lines("all")},
+ {tab:"La duda",n:3,q:"¿Hay algún tipo de reserva que se concentre en las antelaciones largas?",kpi:"99,4%",kpil:"de las reservas con depósito no reembolsable fue cancelada",
+  h:"Las reservas hechas con mucha antelación suelen ser no reembolsables, y casi todas se cancelan",
+  p:["Cada reserva tiene uno de tres tipos de depósito: sin depósito, reembolsable o no reembolsable. En una reserva no reembolsable el cliente paga por adelantado y no recupera el dinero si cancela.",
+     "Lo lógico sería que estas reservas casi no se cancelaran, pero se cancela el 99,4%. Casi todas vienen de grupos y de agencias de viaje, así que probablemente son bloques de habitaciones que una agencia reserva y después libera, no clientes individuales.",
+     "El gráfico muestra que estas reservas son el 0,7% de las hechas en la última semana y el 59,6% de las hechas con más de un año. Por tanto, parte de la subida de la pantalla anterior podría deberse solo a ellas."],
+  next:"Para saber si la antelación importa por sí misma, la siguiente pantalla repite el análisis sin las reservas no reembolsables.",
+  leer:"cada barra es un tramo de antelación. La parte oscura es el porcentaje de reservas de ese tramo con depósito no reembolsable; la parte clara, el resto de reservas.",draw:s3},
+ {tab:"Comprobación",n:4,q:"Sin las reservas no reembolsables, ¿la cancelación sigue aumentando con la antelación?",kpi:"12% → 43%",kpil:"reservas canceladas en el hotel de ciudad, solo sin depósito: última semana frente a 181-365 días de antelación",
+  h:"Sí: sin las reservas no reembolsables, la cancelación sigue aumentando con la antelación",
+  p:["Este gráfico repite el de la pantalla 2 usando solo las reservas sin depósito, que son el 87% del total.",
+     "La subida es más suave, sobre todo en los tramos largos, pero se mantiene en los dos hoteles: en el hotel de ciudad la cancelación pasa del 12% al 43% y en el resort del 6% al 36%. El efecto de la antelación no se debe solo a las reservas no reembolsables.",
+     "También lo he comprobado con una regresión logística que tiene en cuenta a la vez el hotel, el tipo de depósito, el canal de venta, si el cliente repite y sus peticiones especiales. Con todo eso fijo, cada 30 días más de antelación multiplican por 1,145 las odds de que la reserva se cancele."],
+  next:"Durante la exploración apareció otra posible explicación de las cancelaciones: el país de origen del cliente. La siguiente pantalla la revisa.",
+  leer:"es el mismo gráfico de la pantalla 2, solo con reservas sin depósito. Las líneas discontinuas son las de la pantalla 2, para comparar. No se muestra el tramo de más de 365 días porque, sin depósito, solo tiene 1.261 reservas.",draw:()=>lines("nod")},
+ {tab:"Descarte",n:5,q:"¿Cancelan más sus reservas los clientes de algún país?",kpi:"58% → 40%",kpil:"reservas canceladas de residentes en Portugal: con todas las reservas frente a solo las que no tienen depósito",
+  h:"Los residentes en Portugal parecen cancelar más, pero el dato del país no es fiable",
+  p:["Con todas las reservas, los residentes en Portugal cancelan el 58,1% de sus reservas y los clientes del resto de países el 23,8%. Parecería un hallazgo claro.",
+     "Sin embargo, el artículo que describe los datos explica que muchas veces el hotel no conoce el país del cliente hasta el check-in, y una reserva cancelada nunca llega al check-in. Además, el 97% de las reservas no reembolsables figura como Portugal. Si se quitan esas reservas, la cancelación de los residentes en Portugal baja al 40,1%.",
+     "Como no puedo separar el comportamiento real del cliente de un problema en el registro del dato, descarto el país como explicación."],
+  next:"La antelación queda como la señal más sólida. La última pantalla calcula cuánto del problema se concentra en las reservas más anticipadas.",
+  leer:"a la izquierda, con todas las reservas; a la derecha, solo con las reservas sin depósito. En rojo, residentes en Portugal; en gris, clientes de otros países.",draw:s5},
+ {tab:"Conclusión",n:6,q:"¿En qué reservas debería centrarse el hotel para reducir las cancelaciones?",kpi:"59%",kpil:"de todas las cancelaciones corresponde a reservas hechas con más de 90 días de antelación",
+  h:"Las reservas hechas con más de 90 días de antelación son el 43% del total, pero generan el 59% de las cancelaciones",
+  p:["La antelación es la señal más sólida de toda la exploración: aparece en los dos hoteles, se mantiene sin las reservas no reembolsables y también al tener en cuenta otras variables. Además, el hotel la conoce desde el momento en que se hace la reserva.",
+     "Por eso propongo tratar de forma distinta las reservas hechas con más de 90 días de antelación:"],
+  li:["Pedir un depósito parcial o una reconfirmación unas semanas antes de la llegada.","Calcular el overbooking según la antelación de las reservas en cartera, y no con una tasa única.","Registrar el país del cliente al hacer la reserva, para poder analizarlo con datos fiables."],
+  note:"Las limitaciones del análisis están en la pantalla Método.",
+  leer:"la barra de arriba reparte todas las reservas según su antelación; la de abajo, todas las cancelaciones. En rojo, las reservas hechas con más de 90 días.",draw:s6},
+ {tab:"Método",h:"Cómo se hizo el análisis y qué límites tiene",p:["El análisis completo está en el notebook de R de la PEC. Todas las cifras de esta página salen de su ejecución."],leer:"",draw:method}
 ];
 let W=680,H=390,M={l:48,r:96,t:14,b:44};
-function dims(){const m=innerWidth<640;W=m?420:680;H=m?360:390;M={l:m?40:48,r:m?86:96,t:14,b:44};svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}
+function dims(){const m=innerWidth<640;W=m?420:680;H=m?360:390;M={l:m?46:48,r:m?86:96,t:14,b:44};svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}
 const svg=document.getElementById("c"),tip=document.getElementById("tip"),NS="http://www.w3.org/2000/svg";
 const f1=v=>v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1}),fn=v=>v.toLocaleString("es-ES");
 function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
@@ -131,7 +147,7 @@ function yAx(max,step,y,x1){for(let v=0;v<=max;v+=step){el("line",{x1:M.l,x2:x1|
 function xB(x,lab){B.forEach((b,i)=>tx(b,{x:x(i),y:H-M.b+20,"text-anchor":"middle",fill:"#5C6670","font-size":13}));tx(lab,{x:(M.l+W-M.r)/2+20,y:H-4,"text-anchor":"middle",fill:"#5C6670","font-size":13})}
 function grow(r,y,h){r.setAttribute("y",y+h);r.setAttribute("height",0);requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="all .55s ease";r.setAttribute("y",y);r.setAttribute("height",h)}))}
 
-function s1(){head("Reservas canceladas por hotel","");
+function s1(){head("Porcentaje de reservas canceladas en cada hotel","");
   const y=v=>H-M.b-(v/50)*(H-M.t-M.b);yAx(50,10,y);
   el("line",{x1:M.l,x2:W-16,y1:y(37.5),y2:y(37.5),stroke:C.dk,"stroke-width":1.2,"stroke-dasharray":"4 4"});tx("Total 37,5%",{x:W-16,y:y(37.5)-6,"text-anchor":"end","font-size":12.5,fill:C.dk});
   [["Hotel de ciudad",42.2,78089,C.acc,"10,9 M€"],["Resort",28.1,39306,C.gr,"5,8 M€"]].forEach(([k,v,n,c,eu],i)=>{const x=W*(.36+i*.34),bw=W*.2;
@@ -141,9 +157,9 @@ function s1(){head("Reservas canceladas por hotel","");
 
 function lines(mode){
   const src=D[mode],max=80,x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/max)*(H-M.t-M.b);
-  head(mode==="all"?"Reservas canceladas según los días de antelación":"Reservas canceladas según los días de antelación, solo sin depósito",
+  head(mode==="all"?"Porcentaje de reservas canceladas según los días de antelación":"Porcentaje de reservas canceladas según los días de antelación, solo reservas sin depósito",
        mode==="all"?"Todas las reservas":"Se omite más de 365 días: solo 1.261 reservas sin depósito",
-       mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Total (pantalla 2)","#999",1]]);
+       mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Todas las reservas (pantalla 2)","#999",1]]);
   const sx=(x(2)+x(3))/2;el("rect",{x:sx,y:M.t,width:W-M.r+(W<500?60:70)-sx,height:H-M.b-M.t,fill:"#C8553D",opacity:.06});tx("Más de 90 días",{x:sx+8,y:M.t+16,"font-size":12.5,fill:C.acc,"font-weight":600});
   yAx(max,20,y);xB(x,"Días entre la reserva y la llegada");
   const pts=(s,k)=>s[k].map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean),str=a=>a.map(p=>p.join(",")).join(" ");
@@ -158,32 +174,32 @@ function lines(mode){
         ln.setAttribute("points",str(A.map((a,i)=>[a[0],a[1]+(Bp[i][1]-a[1])*p])));p<1?requestAnimationFrame(st):done()})(performance.now())}
   })}
 
-function s3(){head("Peso de las reservas no reembolsables en cada tramo","Porcentaje de reservas del tramo",[["No reembolsable",C.dk],["Resto",C.lt]]);
+function s3(){head("Porcentaje de reservas no reembolsables en cada tramo de antelación","",[["Depósito no reembolsable",C.dk],["Otros tipos de depósito",C.lt]]);
   const x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/100)*(H-M.t-M.b);yAx(100,25,y);xB(x,"Días entre la reserva y la llegada");
   B.forEach((b,i)=>{const v=D.dep.nr[i],bw=W*.085;el("rect",{x:x(i)-bw/2,y:y(100),width:bw,height:y(0)-y(100),fill:C.lt,rx:2});
     const r=el("rect",{x:x(i)-bw/2,width:bw,fill:C.dk,rx:2});grow(r,y(v),y(0)-y(v));
     hov(r,`${b} días<br><b>${f1(v)}%</b> no reembolsables<br>${fn(D.dep.n[i])} reservas en el tramo`);
     tx(f1(v)+"%",{x:x(i),y:y(v)-8,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.dk})})}
 
-function s5(){head("Reservas canceladas: residentes en Portugal frente al resto","",[["Portugal",C.acc],["Resto de países",C.gr]]);
+function s5(){head("Porcentaje de reservas canceladas: residentes en Portugal frente a clientes de otros países","",[["Residentes en Portugal",C.acc],["Otros países",C.gr]]);
   const y=v=>H-M.b-(v/70)*(H-M.t-M.b);yAx(70,10,y);
   [["Todas las reservas",58.1,23.8],["Solo sin depósito",40.1,23.4]].forEach(([g,p,r],j)=>{const cx=W*(.33+j*.38);
     [["Portugal",p,C.acc,-W*.062],["Resto",r,C.gr,W*.062]].forEach(([nm,v,c,dx])=>{const b=el("rect",{x:cx+dx-W*.053,width:W*.106,fill:c,rx:2});grow(b,y(v),H-M.b-y(v));
       hov(b,`${nm} · ${g}<br><b>${f1(v)}%</b> canceladas`);tx(f1(v)+"%",{x:cx+dx,y:y(v)-8,"text-anchor":"middle","font-size":15,"font-weight":700,fill:C.dk})});
     tx(g,{x:cx,y:H-M.b+22,"text-anchor":"middle","font-size":14,fill:C.dk})})}
 
-function s6(){head("Reservas a más de 90 días: peso en reservas y en cancelaciones","",[["Más de 90 días",C.acc],["90 días o menos",C.gr]]);
-  const x0=W*.25,x1=W-16,sc=v=>(v/100)*(x1-x0);
-  [["Reservas",43.3,56.7],["Cancelaciones",58.7,41.3]].forEach(([nm,a,b],j)=>{const yy=95+j*130,h=70;
-    tx(nm,{x:x0-10,y:yy+h/2+6,"text-anchor":"end","font-size":W<500?13:16,fill:C.dk,"font-weight":600});
+function s6(){head("Reservas hechas con más de 90 días de antelación: peso en el total de reservas y en el total de cancelaciones","",[["Más de 90 días de antelación",C.acc],["90 días o menos",C.gr]]);
+  const mob=W<500,x0=mob?16:W*.29,x1=W-16,sc=v=>(v/100)*(x1-x0);
+  [["Todas las reservas",43.3,56.7],["Todas las cancelaciones",58.7,41.3]].forEach(([nm,a,b],j)=>{const yy=95+j*130,h=70;
+    tx(nm,mob?{x:x0,y:yy-10,"text-anchor":"start","font-size":14,fill:C.dk,"font-weight":600}:{x:x0-10,y:yy+h/2+6,"text-anchor":"end","font-size":16,fill:C.dk,"font-weight":600});
     [[a,C.acc,0,"Más de 90 días"],[b,C.gr,a,"90 días o menos"]].forEach(([v,c,off,g])=>{const r=el("rect",{x:x0+sc(off),y:yy,height:h,width:0,fill:c});
       requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="width .6s ease";r.setAttribute("width",sc(v)-2)}));
-      hov(r,`${g}<br><b>${f1(v)}%</b> de las ${nm.toLowerCase()}`);
+      hov(r,`${g}<br><b>${f1(v)}%</b> de ${nm.toLowerCase()}`);
       tx(Math.round(v)+"%",{x:x0+sc(off)+sc(v)/2,y:yy+h/2+8,"text-anchor":"middle","font-size":22,"font-weight":700,fill:"#fff"})})})}
 
 
-function cover(){head("Cómo está contada la historia","Pulsa una etapa para ir a ella");
-  const st=[["Contexto","¿Cuánto se cancela?",[1]],["Hallazgo","La antelación",[2]],["Comprobación","¿Se sostiene?",[3,4,5]],["Conclusión","Qué hacer",[6]]];
+function cover(){head("Cómo está organizada la historia","");
+  const st=[["Contexto","Cuánto se cancela",[1]],["Hallazgo","La antelación",[2]],["Comprobación","¿Se sostiene?",[3,4,5]],["Conclusión","Qué puede hacer",[6]]];
   const m=W<500,bw=m?W-60:(W-60)/4-18,bh=m?62:120;
   st.forEach(([t,sub,ns],i)=>{const x=m?30:30+i*((W-60)/4),y=m?20+i*84:110;
     const g=document.createElementNS(NS,"g");svg.appendChild(g);g.style.cursor="pointer";g.addEventListener("click",()=>go(ns[0]));
@@ -194,9 +210,9 @@ function cover(){head("Cómo está contada la historia","Pulsa una etapa para ir
     else{T(t,y+44,16,700,fc);T(sub,y+68,13,400,i===1?"#fff":"#5C6670");T("Pantalla"+(ns.length>1?"s ":" ")+ns.join(", "),y+96,12,600,i===1?"#fff":"#8b939a")}
     if(!m&&i<3){const ax=x+bw+3,ay=y+bh/2;el("path",{d:`M${ax} ${ay} l12 0 m-5 -5 l5 5 l-5 5`,stroke:"#9AA0A6","stroke-width":2,fill:"none"})}
   })}
-function method(){head("Datos, método y limitaciones","");svg.style.display="none";const h=document.getElementById("hx");h.style.display="block";
+function method(){head("Datos, método y limitaciones del análisis","");svg.style.display="none";const h=document.getElementById("hx");h.style.display="block";
   h.innerHTML=`<h3>Datos</h3><p>Antonio, Almeida y Nunes (2019), <i>Hotel booking demand datasets</i>, Data in Brief 22. 119.390 reservas con 32 variables.</p>
-  <h3>Limpieza</h3><p>Se quitan reservas con 5 o más adultos, niños o bebés, ADR ≤ 0 o ≥ 1.000 € y estancias sin noches o sin personas. Quedan 117.395 (98,3%).</p>
+  <h3>Variables principales</h3><p>Antelación (<i>lead_time</i>): días entre la reserva y la llegada. Cancelación (<i>is_canceled</i>). Tipo de depósito (<i>deposit_type</i>). País (<i>country</i>). Precio medio por noche (<i>adr</i>).</p><h3>Limpieza</h3><p>Se quitan reservas con 5 o más adultos, niños o bebés, ADR ≤ 0 o ≥ 1.000 € y estancias sin noches o sin personas. Quedan 117.395 (98,3%).</p>
   <h3>Comprobaciones</h3><ul><li>Hotel y cancelación: chi-cuadrado = 2.231, p &lt; 0,001.</li><li>Antelación por tramos, por hotel y solo sin depósito.</li><li>Regresión logística: OR = 1,145 por cada 30 días, con hotel, depósito, canal, cliente repetidor y peticiones especiales.</li></ul>
   <h3>Limitaciones</h3><ul><li>Dos hoteles concretos y algo más de dos años: no se puede generalizar sin más.</li><li>Es una asociación, no una relación causal.</li><li>El motivo de las cancelaciones no reembolsables es una hipótesis.</li><li>El tramo de más de 365 días sin depósito tiene pocas reservas (1.261).</li></ul>`}
 const nav=document.getElementById("nav"),side=document.getElementById("side");
