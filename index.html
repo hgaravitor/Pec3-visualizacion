@@ -3,60 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Antelación y cancelación de reservas</title>
+<title>PEC3 - Visualización · Análisis visual de las reservas de dos hoteles de Portugal</title>
 <style>
-:root{--acc:#C8553D;--gr:#A3A9AF;--dk:#1F2A33;--lt:#E3E6E9;--mut:#5C6670;--bg:#F7F7F5}
+:root{--acc:#C8553D;--gr:#A3A9AF;--dk:#1F2A33;--lt:#E3E6E9;--mut:#5C6670;--bg:#F6F5F2}
 *{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--dk);background:var(--bg);display:flex;flex-direction:column}
-.top{background:#fff;border-bottom:1px solid var(--lt);padding:14px 32px 0}
-.brand{font-size:.85rem;color:var(--mut);margin-bottom:10px}
-.brand b{color:var(--dk);font-weight:700}
-.hx{display:none;font-size:.95rem;line-height:1.55;color:#38434d}.hx h3{font-size:.95rem;color:var(--dk);margin:14px 0 4px}.hx h3:first-child{margin-top:4px}.hx ul{padding-left:18px}
-.nextq{margin-top:16px!important;padding-top:12px;border-top:1px solid var(--lt);font-size:.92rem!important;color:var(--acc)!important;font-weight:600}
-.side .eyebrow{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:10px}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:22px;padding:9px 14px 11px;font-size:.9rem;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
-nav button span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--lt);color:var(--dk);font-size:.75rem;margin-right:7px}
-nav button:hover{color:var(--dk)}
-nav button.on{color:var(--dk);border-bottom-color:var(--acc);font-weight:600}
-nav button.on span{background:var(--acc);color:#fff}
-main{flex:1;display:grid;grid-template-columns:minmax(320px,1fr) 1.55fr;gap:44px;padding:32px 48px 24px;max-width:1320px;width:100%;margin:0 auto;align-items:start}
-.chart{position:sticky;top:16px}
-.side .kpi{font-size:2.7rem;font-weight:700;color:var(--acc);line-height:1;letter-spacing:-.02em}
-.side .kpil{font-size:.85rem;color:var(--mut);margin:6px 0 22px}
-.side h1{font-size:1.4rem;line-height:1.2;margin-bottom:14px}
-.side p{font-size:.95rem;line-height:1.52;color:#38434d;margin-bottom:10px}
-.side ul{padding-left:18px;line-height:1.6;color:#38434d}
-.chart{background:#fff;border:1px solid var(--lt);border-radius:8px;padding:20px 22px 12px}
-.chart h2{font-size:1rem;font-weight:600;margin-bottom:2px}
-.chart .sub{font-size:.86rem;line-height:1.45;color:var(--mut);min-height:1.2em;margin-top:4px}.chart .sub b{color:var(--dk);font-weight:600}
-.legend{display:flex;gap:18px;font-size:.85rem;color:var(--mut);margin:8px 0 0;min-height:1.2em}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--dk);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+.top{background:#fff;border-bottom:1px solid var(--lt);padding:12px 32px 0}
+.brand{font-size:.84rem;color:var(--mut);margin-bottom:8px}.brand b{color:var(--dk)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;min-height:22px;padding:8px 13px 10px;font-size:.88rem;color:var(--mut);border-bottom:3px solid transparent;white-space:nowrap}
+nav button span{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--lt);color:var(--dk);font-size:.72rem;margin-right:7px}
+nav button.on{color:var(--dk);border-bottom-color:var(--acc);font-weight:600}nav button.on span{background:var(--acc);color:#fff}
+main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 40px 10px}
+.hero .q{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.hero h1{font-size:2rem;line-height:1.15;margin:8px 0 8px;max-width:960px}
+.hero .lead{font-size:1.05rem;color:#3d4851;max-width:900px}
+.body{display:grid;grid-template-columns:1fr 290px;gap:22px;margin-top:20px;align-items:start}
+.chart{background:#fff;border:1px solid var(--lt);border-radius:10px;padding:16px 18px 8px}
+.chart h2{font-size:.98rem;font-weight:600}
+.chart .how{font-size:.8rem;color:var(--mut);margin-top:3px;min-height:1em}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--mut);margin-top:8px;min-height:1em}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 svg{width:100%;height:auto;display:block}
-.ax text{fill:var(--mut);font-size:13px}
-.ax line{stroke:#ECEEF0}
-.bottom{display:flex;align-items:center;justify-content:space-between;padding:14px 48px 20px;max-width:1280px;width:100%;margin:0 auto;gap:16px}
-.src{font-size:.75rem;color:#8b939a}
-.btns{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.btns .pos{font-size:.85rem;color:var(--mut);min-width:44px;text-align:center}
+.stats{display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border:1px solid var(--lt);border-radius:10px;padding:14px 16px}
+.card .v{font-size:2.1rem;font-weight:800;line-height:1.05;color:var(--dk);letter-spacing:-.01em}
+.card.a .v{color:var(--acc)}
+.card .l{font-size:.86rem;color:#3d4851;margin-top:4px;line-height:1.4}
+.card.act{display:flex;gap:12px;align-items:flex-start}.card.act .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.card.act .l{margin:0;font-size:.92rem;color:var(--dk)}
+.card.note{background:transparent;border-style:dashed}
+.hx{display:none;font-size:.92rem;line-height:1.5;color:#38434d;columns:2;column-gap:32px}.hx h3{font-size:.92rem;color:var(--dk);margin:0 0 4px;break-after:avoid}.hx div{break-inside:avoid;margin-bottom:14px}.hx ul{padding-left:18px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:12px 40px 18px}
+.src{font-size:.74rem;color:#8b939a}
+.btns{display:flex;align-items:center;gap:10px;flex-shrink:0}.pos{font-size:.85rem;color:var(--mut);min-width:40px;text-align:center}
 .btns button{all:unset;cursor:pointer;padding:9px 18px;border-radius:6px;font-size:.9rem;font-weight:600;border:1px solid var(--lt);background:#fff}
-.btns button.next{background:var(--dk);color:#fff;border-color:var(--dk)}
-.btns button:disabled{opacity:.35;cursor:default}
+.btns .next{background:var(--dk);color:#fff;border-color:var(--dk)}.btns button:disabled{opacity:.35;cursor:default}
 #tip{position:fixed;pointer-events:none;background:var(--dk);color:#fff;font-size:.8rem;line-height:1.4;padding:7px 10px;border-radius:4px;opacity:0;transition:opacity .12s;z-index:9}
-.fade{animation:f .35s ease}
-@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (max-width:860px){
-  .chart{position:static}
-  .bx{display:none}
-  .top{padding:10px 14px 0}
-  main{grid-template-columns:1fr;gap:18px;padding:18px 14px}
-  .side .kpi{font-size:2.6rem}.side .kpil{margin-bottom:12px}
-  .side h1{font-size:1.35rem}
-  .chart{padding:12px 10px 6px}
-  .bottom{padding:10px 14px 16px;flex-direction:column-reverse;align-items:stretch}
-  .btns{justify-content:space-between}
+.fade{animation:f .35s ease}@keyframes f{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (max-width:900px){
+  .top{padding:10px 14px 0}.bx{display:none}
+  main{padding:16px 14px 6px}.hero h1{font-size:1.4rem}.hero .lead{font-size:.95rem}
+  .body{grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{padding:11px 12px}.card .v{font-size:1.5rem}.card .l{font-size:.8rem}
+  .stats .card.act,.stats .card.note{grid-column:1/-1}
+  .chart{padding:12px 10px 6px}.hx{columns:1}
+  .bottom{padding:10px 14px 16px;flex-direction:column-reverse;align-items:stretch}.btns{justify-content:space-between}
 }
 </style>
 </head>
@@ -66,167 +58,184 @@ svg{width:100%;height:auto;display:block}
   <nav id="nav"></nav>
 </div>
 <main>
-  <div class="side" id="side"></div>
-  <div class="chart"><h2 id="ct"></h2><div class="sub" id="cs"></div><div class="legend" id="lg"></div><svg id="c"></svg><div class="hx" id="hx"></div></div>
+  <div class="hero" id="hero"></div>
+  <div class="body">
+    <div class="chart"><h2 id="ct"></h2><div class="how" id="cs"></div><div class="legend" id="lg"></div><svg id="c"></svg><div class="hx" id="hx"></div></div>
+    <aside class="stats" id="stats"></aside>
+  </div>
 </main>
 <div class="bottom">
-  <div class="src">Datos: Antonio, Almeida y Nunes (2019), Hotel booking demand datasets, Data in Brief 22. Análisis en R. PEC 3 Visualización de datos, UOC.</div>
+  <div class="src">Datos: Antonio, Almeida y Nunes (2019), <i>Hotel booking demand datasets</i>, Data in Brief 22. 117.395 reservas tras la limpieza. Análisis en R.</div>
   <div class="btns"><button id="prev">← Anterior</button><span class="pos" id="pos"></span><button class="next" id="next">Siguiente →</button></div>
 </div>
 <div id="tip"></div>
 <script>
-const C={acc:"#C8553D",gr:"#A3A9AF",dk:"#1F2A33",lt:"#E3E6E9"};
+const C={acc:"#C8553D",gr:"#A3A9AF",dk:"#1F2A33",lt:"#E3E6E9",mut:"#5C6670"};
 const B=["0-7","8-30","31-90","91-180","181-365",">365"];
 const D={
   all:{city:[12.4,31.2,40.1,48.1,62.9,71.4],res:[6.5,22.1,32.7,37.6,41.4,46.9],ncity:[10012,12389,20649,18157,14190,2692],nres:[8589,6258,8643,8147,7232,437]},
   nod:{city:[11.8,28.6,33.0,36.0,43.1,null],res:[6.2,21.9,31.1,33.1,35.5,null],ncity:[9930,11926,18447,14702,9253,944],nres:[8544,6199,8432,7423,6530,317]},
-  dep:{nr:[0.7,2.6,8.2,15.5,26.2,59.6],n:[18601,18647,29292,26304,21422,3129]}
+  nr:[0.7,2.6,8.2,15.5,26.2,59.6],nb:[18601,18647,29292,26304,21422,3129]
 };
 const P=[
  {tab:"Inicio",q:"PEC3 - Visualización · Harold Yesid Garavito Reyes",
   h:"Análisis visual de las reservas de dos hoteles de Portugal",
-  p:["Este trabajo analiza el conjunto de datos <i>Hotel booking demand</i> (Antonio, Almeida y Nunes, 2019): 117.395 reservas de un hotel de ciudad en Lisboa y de un resort en el Algarve, con fecha de llegada entre julio de 2015 y agosto de 2017. Para cada reserva se sabe, entre otras cosas, cuándo se hizo, para qué fecha, el precio por noche, el tipo de depósito y si el cliente la canceló.",
-     "<b>La pregunta que guía la historia es: ¿qué tienen en común las reservas que los clientes cancelan, y puede el hotel reconocerlas en el momento en que se hace la reserva?</b>",
-     "Importa porque una habitación reservada no se puede vender a otro cliente. Si la reserva se cancela tarde, la habitación puede quedar vacía y el hotel pierde ese ingreso."],
-  note:"Dirigido a la dirección y al equipo de revenue management de los dos hoteles.",
-  leer:"cada caja es una etapa de la historia. Pulsa una para ir directamente a ella, o usa el botón Siguiente.",draw:cover},
- {tab:"Contexto",n:1,q:"¿Cuántas reservas de los dos hoteles cancelan los clientes?",kpi:"37,5%",kpil:"de las 117.395 reservas fue cancelada por el cliente antes de la llegada",
-  h:"Los clientes cancelan más de una de cada tres reservas",
-  p:["De las 117.395 reservas, 44.009 se cancelaron. En el hotel de ciudad se canceló el 42,2% de sus reservas y en el resort el 28,1%.",
-     "Esas reservas canceladas sumaban 153.757 noches y 16,7 millones de euros (precio medio por noche × noches reservadas), el 39% del importe total reservado en los dos hoteles. No todo se pierde, porque parte de esas habitaciones se vuelve a vender, pero una cancelación de última hora puede dejar una habitación vacía."],
-  next:"Si el hotel supiera qué reservas tienen más riesgo de cancelarse, podría actuar antes. La siguiente pantalla busca una señal que se conozca desde el momento en que se hace la reserva.",
-  leer:"cada barra muestra qué porcentaje de las reservas de ese hotel se canceló. La línea discontinua es el porcentaje de los dos hoteles juntos (37,5%).",draw:s1},
- {tab:"Hallazgo",n:2,q:"¿Se cancelan más las reservas que se hacen con mucha antelación?",kpi:"12% → 71%",kpil:"reservas canceladas en el hotel de ciudad: hechas en la última semana frente a hechas con más de un año de antelación",
-  h:"Cuanto más tiempo pasa entre la reserva y la llegada, más reservas se cancelan",
-  p:["La antelación es el número de días entre el día en que se hace la reserva y el día de llegada al hotel. He agrupado las reservas en seis tramos de antelación y he calculado qué porcentaje de cada tramo se canceló.",
-     "En el hotel de ciudad se cancela el 12% de las reservas hechas en la última semana y el 71% de las hechas con más de un año. En el resort, del 7% al 47%. En los dos hoteles la cancelación sube en cada tramo. Visto de otra forma, la mitad de las reservas canceladas se hizo con más de 113 días de antelación, y la mitad de las que sí se usaron, con menos de 47.",
-     "Tiene sentido: cuanto más falta para el viaje, más tiempo tiene el cliente para cambiar de planes."],
-  next:"Antes de dar este resultado por bueno, hay que comprobar si las reservas de los distintos tramos son del mismo tipo.",
-  leer:"en el eje horizontal están los tramos de antelación, de menos a más días. En el vertical, el porcentaje de reservas de cada tramo que se canceló. Hay una línea por hotel. La zona sombreada marca las reservas hechas con más de 90 días, que vuelven a aparecer en la conclusión.",draw:()=>lines("all")},
- {tab:"La duda",n:3,q:"¿Hay algún tipo de reserva que se concentre en las antelaciones largas?",kpi:"99,4%",kpil:"de las reservas con depósito no reembolsable fue cancelada",
-  h:"Las reservas hechas con mucha antelación suelen ser no reembolsables, y casi todas se cancelan",
-  p:["Cada reserva tiene uno de tres tipos de depósito: sin depósito, reembolsable o no reembolsable. En una reserva no reembolsable el cliente paga por adelantado y no recupera el dinero si cancela.",
-     "Lo lógico sería que estas reservas casi no se cancelaran, pero se cancela el 99,4%. Casi todas vienen de grupos y de agencias de viaje, así que probablemente son bloques de habitaciones que una agencia reserva y después libera, no clientes individuales.",
-     "El gráfico muestra que estas reservas son el 0,7% de las hechas en la última semana y el 59,6% de las hechas con más de un año. Por tanto, parte de la subida de la pantalla anterior podría deberse solo a ellas."],
-  next:"Para saber si la antelación importa por sí misma, la siguiente pantalla repite el análisis sin las reservas no reembolsables.",
-  leer:"cada barra es un tramo de antelación. La parte oscura es el porcentaje de reservas de ese tramo con depósito no reembolsable; la parte clara, el resto de reservas.",draw:s3},
- {tab:"Comprobación",n:4,q:"Sin las reservas no reembolsables, ¿la cancelación sigue aumentando con la antelación?",kpi:"12% → 43%",kpil:"reservas canceladas en el hotel de ciudad, solo sin depósito: última semana frente a 181-365 días de antelación",
-  h:"Sí: sin las reservas no reembolsables, la cancelación sigue aumentando con la antelación",
-  p:["Este gráfico repite el de la pantalla 2 usando solo las reservas sin depósito, que son el 87% del total.",
-     "La subida es más suave, sobre todo en los tramos largos, pero se mantiene en los dos hoteles: en el hotel de ciudad la cancelación pasa del 12% al 43% y en el resort del 6% al 36%. El efecto de la antelación no se debe solo a las reservas no reembolsables.",
-     "También lo he comprobado con una regresión logística que tiene en cuenta a la vez el hotel, el tipo de depósito, el canal de venta, si el cliente repite y sus peticiones especiales. Con todo eso fijo, cada 30 días más de antelación multiplican por 1,145 las odds de que la reserva se cancele."],
-  next:"Durante la exploración apareció otra posible explicación de las cancelaciones: el país de origen del cliente. La siguiente pantalla la revisa.",
-  leer:"es el mismo gráfico de la pantalla 2, solo con reservas sin depósito. Las líneas discontinuas son las de la pantalla 2, para comparar. No se muestra el tramo de más de 365 días porque, sin depósito, solo tiene 1.261 reservas.",draw:()=>lines("nod")},
- {tab:"Descarte",n:5,q:"¿Cancelan más sus reservas los clientes de algún país?",kpi:"58% → 40%",kpil:"reservas canceladas de residentes en Portugal: con todas las reservas frente a solo las que no tienen depósito",
-  h:"Los residentes en Portugal parecen cancelar más, pero el dato del país no es fiable",
-  p:["Con todas las reservas, los residentes en Portugal cancelan el 58,1% de sus reservas y los clientes del resto de países el 23,8%. Parecería un hallazgo claro.",
-     "Sin embargo, el artículo que describe los datos explica que muchas veces el hotel no conoce el país del cliente hasta el check-in, y una reserva cancelada nunca llega al check-in. Además, el 97% de las reservas no reembolsables figura como Portugal. Si se quitan esas reservas, la cancelación de los residentes en Portugal baja al 40,1%.",
-     "Como no puedo separar el comportamiento real del cliente de un problema en el registro del dato, descarto el país como explicación."],
-  next:"La antelación queda como la señal más sólida. La última pantalla calcula cuánto del problema se concentra en las reservas más anticipadas.",
-  leer:"a la izquierda, con todas las reservas; a la derecha, solo con las reservas sin depósito. En rojo, residentes en Portugal; en gris, clientes de otros países.",draw:s5},
- {tab:"Conclusión",n:6,q:"¿En qué reservas debería centrarse el hotel para reducir las cancelaciones?",kpi:"59%",kpil:"de todas las cancelaciones corresponde a reservas hechas con más de 90 días de antelación",
-  h:"Las reservas hechas con más de 90 días de antelación son el 43% del total, pero generan el 59% de las cancelaciones",
-  p:["La antelación es la señal más sólida de toda la exploración: aparece en los dos hoteles, se mantiene sin las reservas no reembolsables y también al tener en cuenta otras variables. Además, el hotel la conoce desde el momento en que se hace la reserva.",
-     "Por eso propongo tratar de forma distinta las reservas hechas con más de 90 días de antelación:"],
-  li:["Pedir un depósito parcial o una reconfirmación unas semanas antes de la llegada.","Calcular el overbooking según la antelación de las reservas en cartera, y no con una tasa única.","Registrar el país del cliente al hacer la reserva, para poder analizarlo con datos fiables."],
-  note:"Las limitaciones del análisis están en la pantalla Método.",
-  leer:"la barra de arriba reparte todas las reservas según su antelación; la de abajo, todas las cancelaciones. En rojo, las reservas hechas con más de 90 días.",draw:s6},
- {tab:"Método",h:"Cómo se hizo el análisis y qué límites tiene",p:["El análisis completo está en el notebook de R de la PEC. Todas las cifras de esta página salen de su ejecución."],leer:"",draw:method}
+  lead:"¿Qué reservas cancelan los clientes, y puede el hotel reconocerlas en el momento en que las recibe?",
+  ct:"Cómo está organizada la historia",how:"Pulsa una etapa para ir a ella, o usa Siguiente.",
+  stats:[["117.395","reservas del conjunto de datos <i>Hotel booking demand</i>"],["2 hoteles","uno de ciudad en Lisboa (78.089 reservas) y un resort en el Algarve (39.306)"],["26 meses","de llegadas, de julio de 2015 a agosto de 2017"]],
+  note:"Para la dirección y el equipo de revenue management de los hoteles.",draw:cover},
+ {tab:"Contexto",n:1,q:"¿Cuántas reservas cancelan los clientes?",
+  h:"De cada 8 reservas, 3 se cancelan",
+  lead:"Una habitación reservada no se puede vender a otro cliente. Si la reserva se cancela tarde, puede quedar vacía.",
+  ct:"Reservas canceladas: total y por hotel",how:"Cada cuadrado es una de cada ocho reservas. Abajo, el porcentaje de reservas canceladas en cada hotel.",
+  stats:[["44.009","reservas canceladas (37,5% del total)",1],["153.757","noches reservadas que no se usaron"],["16,7 M€","en reservas canceladas: el 39% del importe reservado"]],draw:s1},
+ {tab:"Hallazgo",n:2,q:"¿Se cancelan más las reservas hechas con mucha antelación?",
+  h:"Cuanto antes se reserva, más se cancela",
+  lead:"La antelación son los días entre el momento de la reserva y la llegada al hotel.",
+  ct:"Porcentaje de reservas canceladas según los días de antelación",how:"Eje horizontal: tramos de antelación. Eje vertical: % de reservas del tramo que se canceló.",
+  stats:[["113 días","antelación mediana de las reservas canceladas",1],["47 días","antelación mediana de las reservas que sí se usaron"]],draw:()=>lines("all")},
+ {tab:"La duda",n:3,q:"¿Qué tipo de reservas se hacen con más antelación?",
+  h:"Las más anticipadas suelen ser no reembolsables, y casi todas se cancelan",
+  lead:"En una reserva no reembolsable el cliente paga por adelantado y no recupera el dinero si cancela.",
+  ct:"Porcentaje de reservas no reembolsables en cada tramo de antelación",how:"Parte oscura: reservas no reembolsables del tramo. Parte clara: el resto.",
+  stats:[["99,4%","de las reservas no reembolsables se cancela",1],["97%","de ellas vienen de grupos y agencias: parecen bloques de habitaciones que se liberan"]],
+  note:"Podrían estar inflando la subida de la pantalla anterior. Hay que comprobarlo.",draw:s3},
+ {tab:"Comprobación",n:4,q:"Sin las reservas no reembolsables, ¿se mantiene la relación?",
+  h:"Sí: sin ellas, la cancelación sigue subiendo con la antelación",
+  lead:"Solo reservas sin depósito, el 87% del total. La subida es más suave, pero sigue en los dos hoteles.",
+  ct:"Porcentaje de reservas canceladas según los días de antelación, solo reservas sin depósito",how:"Líneas discontinuas: todas las reservas (pantalla 2). No se muestra >365 días: solo 1.261 reservas sin depósito.",
+  stats:[["12% → 43%","hotel de ciudad, de la última semana a 181-365 días",1],["6% → 36%","resort, mismos tramos"],["× 1,145","odds de cancelar por cada 30 días más de antelación (regresión logística con hotel, depósito, canal y tipo de cliente)"]],draw:()=>lines("nod")},
+ {tab:"Descarte",n:5,q:"¿Cancelan más los clientes de algún país?",
+  h:"Portugal parece cancelar más, pero el dato del país no es fiable",
+  lead:"El hotel suele registrar el país en el check-in, y una reserva cancelada nunca llega a él.",
+  ct:"Porcentaje de reservas canceladas: residentes en Portugal frente a otros países",how:"Izquierda: todas las reservas. Derecha: solo reservas sin depósito.",
+  stats:[["97%","de las reservas no reembolsables figura como Portugal",1],["58% → 40%","cancelación de Portugal al quitar las no reembolsables"]],
+  note:"Descartado: no se puede separar el comportamiento del cliente de un error de registro.",draw:s5},
+ {tab:"Conclusión",n:6,q:"¿Dónde debería actuar el hotel?",
+  h:"Las reservas a más de 90 días son el 43% del total, pero el 59% de las cancelaciones",
+  lead:"La antelación se conoce desde el momento de la reserva, así que el hotel puede actuar a tiempo.",
+  ct:"Peso de las reservas hechas con más de 90 días de antelación",how:"Arriba, todas las reservas. Abajo, todas las cancelaciones.",
+  acts:["Depósito parcial o reconfirmación para reservas a más de 90 días","Overbooking calculado según la antelación, no con una tasa única","Registrar el país del cliente al reservar"],draw:s6},
+ {tab:"Método",q:"Cómo se hizo",h:"Datos, método y limitaciones",lead:"El análisis completo está en el notebook de R de la PEC. Las cifras de esta página salen de su ejecución.",
+  ct:"",how:"",stats:[],draw:method}
 ];
-let W=680,H=390,M={l:48,r:96,t:14,b:44};
-function dims(){const m=innerWidth<640;W=m?420:680;H=m?360:390;M={l:m?46:48,r:m?86:96,t:14,b:44};svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}
+let W=680,H=380,M={};
 const svg=document.getElementById("c"),tip=document.getElementById("tip"),NS="http://www.w3.org/2000/svg";
+function setH(h){H=h;svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}
+function dims(){const m=innerWidth<640;W=m?420:680;H=m?360:380;M={l:m?46:48,r:m?86:96,t:16,b:44};svg.setAttribute("viewBox",`0 0 ${W} ${H}`)}
 const f1=v=>v.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:1}),fn=v=>v.toLocaleString("es-ES");
-function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
-function tx(s,a){const e=el("text",a);e.textContent=s;return e}
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function tx(s,a,p){const e=el("text",a,p);e.textContent=s;return e}
 function hov(n,h){n.style.cursor="pointer";const on=e=>{tip.innerHTML=h;tip.style.opacity=1;tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY-12)+"px"};
   n.addEventListener("mousemove",on);n.addEventListener("mouseleave",()=>tip.style.opacity=0);n.addEventListener("touchstart",e=>on(e.touches[0]),{passive:true})}
-function head(t,s,lg){ct.textContent=t;cs.textContent=s||"";lgEl.innerHTML=(lg||[]).map(([n,c,d])=>`<span><i style="background:${c}${d?";opacity:.5":""}"></i>${n}</span>`).join("")}
-const ct=document.getElementById("ct"),cs=document.getElementById("cs"),lgEl=document.getElementById("lg");
-function yAx(max,step,y,x1){for(let v=0;v<=max;v+=step){el("line",{x1:M.l,x2:x1||W-20,y1:y(v),y2:y(v),class:"ax"}).style.stroke="#ECEEF0";tx(v+"%",{x:M.l-8,y:y(v)+4,"text-anchor":"end",fill:"#5C6670","font-size":13})}}
-function xB(x,lab){B.forEach((b,i)=>tx(b,{x:x(i),y:H-M.b+20,"text-anchor":"middle",fill:"#5C6670","font-size":13}));tx(lab,{x:(M.l+W-M.r)/2+20,y:H-4,"text-anchor":"middle",fill:"#5C6670","font-size":13})}
+const ct=document.getElementById("ct"),cs=document.getElementById("cs"),lg=document.getElementById("lg");
+function legend(a){lg.innerHTML=(a||[]).map(([n,c,d])=>`<span><i style="background:${c}${d?";opacity:.45":""}"></i>${n}</span>`).join("")}
+function yAx(max,step,y){for(let v=0;v<=max;v+=step){el("line",{x1:M.l,x2:W-16,y1:y(v),y2:y(v),stroke:"#ECEEF0"});tx(v+"%",{x:M.l-8,y:y(v)+4,"text-anchor":"end",fill:C.mut,"font-size":12.5})}}
+function xB(x){B.forEach((b,i)=>tx(b,{x:x(i),y:H-M.b+20,"text-anchor":"middle",fill:C.mut,"font-size":12.5}));tx("Días entre la reserva y la llegada",{x:(M.l+W-M.r)/2+20,y:H-4,"text-anchor":"middle",fill:C.mut,"font-size":12.5})}
 function grow(r,y,h){r.setAttribute("y",y+h);r.setAttribute("height",0);requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="all .55s ease";r.setAttribute("y",y);r.setAttribute("height",h)}))}
+/* anotación: texto en (tx,ty) con línea hacia el punto (px,py) */
+function ann(px,py,tX,tY,lines,anchor,col){el("line",{x1:px,y1:py,x2:tX,y2:tY+(tY<py?6:-14),stroke:col||C.dk,"stroke-width":1});
+  lines.forEach((s,i)=>tx(s,{x:tX,y:tY+i*15,"text-anchor":anchor||"start","font-size":12.5,fill:col||C.dk,"font-weight":i===0?700:400}))}
 
-function s1(){head("Porcentaje de reservas canceladas en cada hotel","");
-  const y=v=>H-M.b-(v/50)*(H-M.t-M.b);yAx(50,10,y);
-  el("line",{x1:M.l,x2:W-16,y1:y(37.5),y2:y(37.5),stroke:C.dk,"stroke-width":1.2,"stroke-dasharray":"4 4"});tx("Total 37,5%",{x:W-16,y:y(37.5)-6,"text-anchor":"end","font-size":12.5,fill:C.dk});
-  [["Hotel de ciudad",42.2,78089,C.acc,"10,9 M€"],["Resort",28.1,39306,C.gr,"5,8 M€"]].forEach(([k,v,n,c,eu],i)=>{const x=W*(.36+i*.34),bw=W*.2;
-    const r=el("rect",{x:x-bw/2,width:bw,fill:c,rx:2});grow(r,y(v),H-M.b-y(v));hov(r,`${k}<br><b>${f1(v)}%</b> canceladas<br>${fn(n)} reservas<br>${eu} en reservas canceladas`);
-    tx(f1(v)+"%",{x,y:y(v)-10,"text-anchor":"middle","font-size":18,"font-weight":700,fill:C.dk});
-    tx(k,{x,y:H-M.b+22,"text-anchor":"middle","font-size":14,fill:C.dk})})}
+function cover(){legend();const m=W<500;
+  const st=[["Contexto","¿Cuántas se cancelan?","1"],["Hallazgo","La antelación","2"],["Comprobación","¿Se sostiene?","3 · 4 · 5"],["Conclusión","Qué puede hacer el hotel","6"]],jump=[1,2,3,6];
+  st.forEach(([t,sub,ns],i)=>{const bw=m?W-40:(W-40)/4-16,bh=m?70:150,x=m?20:20+i*((W-40)/4),y=m?14+i*86:100;
+    const g=el("g",{});g.style.cursor="pointer";g.addEventListener("click",()=>go(jump[i]));const hl=i===1;
+    el("rect",{x,y,width:bw,height:bh,rx:10,fill:hl?C.acc:"#fff",stroke:hl?C.acc:"#CFD4D9"},g);
+    const c1=hl?"#fff":C.dk,c2=hl?"#fff":C.mut,cx=x+bw/2;
+    if(m){tx(t,{x:cx,y:y+30,"text-anchor":"middle","font-size":16,"font-weight":700,fill:c1},g);tx(sub+" · pantalla "+ns,{x:cx,y:y+52,"text-anchor":"middle","font-size":12.5,fill:c2},g)}
+    else{tx("Pantalla "+ns,{x:cx,y:y+34,"text-anchor":"middle","font-size":12,"font-weight":600,fill:c2},g);tx(t,{x:cx,y:y+74,"text-anchor":"middle","font-size":17,"font-weight":700,fill:c1},g);tx(sub,{x:cx,y:y+100,"text-anchor":"middle","font-size":12.5,fill:c2},g)}
+    if(!m&&i<3){const ax=x+bw+2,ay=y+bh/2;el("path",{d:`M${ax} ${ay} l11 0 m-5 -5 l5 5 l-5 5`,stroke:C.gr,"stroke-width":2,fill:"none"})}})}
+
+function s1(){legend([["Cancelada",C.acc],["No cancelada",C.lt]]);const m=W<500;
+  const sz=m?40:54,gap=m?8:12,tot=8*sz+7*gap,x0=(W-tot)/2,y0=20;
+  for(let i=0;i<8;i++){const r=el("rect",{x:x0+i*(sz+gap),y:y0,width:sz,height:sz,rx:8,fill:i<3?C.acc:C.lt,opacity:0});
+    setTimeout(()=>{r.style.transition="opacity .3s";r.setAttribute("opacity",1)},90*i)}
+  tx("3 de cada 8 reservas = 37,5%",{x:W/2,y:y0+sz+26,"text-anchor":"middle","font-size":15,"font-weight":700,fill:C.dk});
+  const by=y0+sz+64,bh=34,x1=m?120:170,x2=W-70,sc=v=>(v/100)*(x2-x1);
+  [["Hotel de ciudad",42.2,78089,"10,9 M€"],["Resort",28.1,39306,"5,8 M€"]].forEach(([k,v,n,eu],i)=>{const yy=by+i*(bh+30);
+    tx(k,{x:x1-10,y:yy+bh/2+5,"text-anchor":"end","font-size":14,fill:C.dk,"font-weight":600});
+    el("rect",{x:x1,y:yy,width:x2-x1,height:bh,fill:C.lt,rx:4});
+    const r=el("rect",{x:x1,y:yy,width:0,height:bh,fill:C.acc,rx:4});requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="width .6s ease";r.setAttribute("width",sc(v))}));
+    hov(r,`${k}<br><b>${f1(v)}%</b> canceladas<br>${fn(n)} reservas<br>${eu} en reservas canceladas`);
+    tx(f1(v)+"%",{x:x1+sc(v)+8,y:yy+bh/2+6,"font-size":16,"font-weight":700,fill:C.acc})});
+  tx("% de las reservas de cada hotel que se canceló",{x:x1,y:by-12,"font-size":12.5,fill:C.mut});setH(by+2*bh+40)}
 
 function lines(mode){
   const src=D[mode],max=80,x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/max)*(H-M.t-M.b);
-  head(mode==="all"?"Porcentaje de reservas canceladas según los días de antelación":"Porcentaje de reservas canceladas según los días de antelación, solo reservas sin depósito",
-       mode==="all"?"Todas las reservas":"Se omite más de 365 días: solo 1.261 reservas sin depósito",
-       mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Todas las reservas (pantalla 2)","#999",1]]);
-  const sx=(x(2)+x(3))/2;el("rect",{x:sx,y:M.t,width:W-M.r+(W<500?60:70)-sx,height:H-M.b-M.t,fill:"#C8553D",opacity:.06});tx("Más de 90 días",{x:sx+8,y:M.t+16,"font-size":12.5,fill:C.acc,"font-weight":600});
-  yAx(max,20,y);xB(x,"Días entre la reserva y la llegada");
+  legend(mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Todas las reservas","#999",1]]);
+  const sx=(x(2)+x(3))/2;el("rect",{x:sx,y:M.t,width:W-16-sx,height:H-M.b-M.t,fill:C.acc,opacity:.06});
+  tx("Más de 90 días",{x:W-22,y:H-M.b-10,"text-anchor":"end","font-size":12.5,fill:C.acc,"font-weight":700});
+  yAx(max,20,y);xB(x);
   const pts=(s,k)=>s[k].map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean),str=a=>a.map(p=>p.join(",")).join(" ");
   [["city",C.acc,"Hotel de ciudad","ncity","Ciudad"],["res",C.gr,"Resort","nres","Resort"]].forEach(([k,c,nm,nk,sh])=>{
-    if(mode==="nod")el("polyline",{fill:"none",stroke:c,"stroke-width":1.6,"stroke-dasharray":"5 4",opacity:.6,points:str(pts(D.all,k))});
+    if(mode==="nod")el("polyline",{fill:"none",stroke:c,"stroke-width":1.6,"stroke-dasharray":"5 4",opacity:.55,points:str(pts(D.all,k))});
     const ln=el("polyline",{fill:"none",stroke:c,"stroke-width":3.2,"stroke-linejoin":"round",points:str(pts(D.all,k))});
     const done=()=>{src[k].forEach((v,i)=>{if(v==null)return;const d=el("circle",{cx:x(i),cy:y(v),r:6,fill:c,stroke:"#fff","stroke-width":2});
         hov(d,`${nm} · ${B[i]} días<br><b>${f1(v)}%</b> canceladas<br>${fn(src[nk][i])} reservas`)});
       const L=src[k].reduce((a,v,i)=>v==null?a:i,0);tx(`${sh} ${f1(src[k][L])}%`,{x:x(L)+9,y:y(src[k][L])+5,fill:c,"font-size":W<500?12.5:14,"font-weight":700})};
-    if(mode==="all"){const L0=ln.getTotalLength();ln.style.strokeDasharray=L0;ln.style.strokeDashoffset=L0;requestAnimationFrame(()=>requestAnimationFrame(()=>{ln.style.transition="stroke-dashoffset 1.2s ease";ln.style.strokeDashoffset=0}));setTimeout(done,k==="city"?900:1100)}else{const A=pts(D.all,k).slice(0,5),Bp=pts(D.nod,k),t0=performance.now()+200;
+    if(mode==="all"){const L0=ln.getTotalLength();ln.style.strokeDasharray=L0;ln.style.strokeDashoffset=L0;requestAnimationFrame(()=>requestAnimationFrame(()=>{ln.style.transition="stroke-dashoffset 1.2s ease";ln.style.strokeDashoffset=0}));setTimeout(done,1000)}
+    else{const A=pts(D.all,k).slice(0,5),Bp=pts(D.nod,k),t0=performance.now()+200;
       (function st(t){let p=Math.max(0,Math.min(1,(t-t0)/1000));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-        ln.setAttribute("points",str(A.map((a,i)=>[a[0],a[1]+(Bp[i][1]-a[1])*p])));p<1?requestAnimationFrame(st):done()})(performance.now())}
-  })}
+        ln.setAttribute("points",str(A.map((a,i)=>[a[0],a[1]+(Bp[i][1]-a[1])*p])));p<1?requestAnimationFrame(st):done()})(performance.now())}});
+  const m=W<500;
+  if(mode==="all"){ann(x(0)+4,y(12.4)+4,x(1)-(m?20:10),y(9),m?["12%","última semana"]:["12% se cancela","si se reserva la última semana"]);
+    ann(x(5)-6,y(71.4)-5,x(5)-16,y(79),m?["71%","más de un año"]:["71% se cancela","si se reserva con más de un año"],"end")}
+  else{ann(x(4)-4,y(62.9)-4,x(4)-14,y(73),m?["Antes 63%","con todas"]:["Antes era 63%","con todas las reservas"],"end")}
+}
 
-function s3(){head("Porcentaje de reservas no reembolsables en cada tramo de antelación","",[["Depósito no reembolsable",C.dk],["Otros tipos de depósito",C.lt]]);
-  const x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/100)*(H-M.t-M.b);yAx(100,25,y);xB(x,"Días entre la reserva y la llegada");
-  B.forEach((b,i)=>{const v=D.dep.nr[i],bw=W*.085;el("rect",{x:x(i)-bw/2,y:y(100),width:bw,height:y(0)-y(100),fill:C.lt,rx:2});
-    const r=el("rect",{x:x(i)-bw/2,width:bw,fill:C.dk,rx:2});grow(r,y(v),y(0)-y(v));
-    hov(r,`${b} días<br><b>${f1(v)}%</b> no reembolsables<br>${fn(D.dep.n[i])} reservas en el tramo`);
-    tx(f1(v)+"%",{x:x(i),y:y(v)-8,"text-anchor":"middle","font-size":14,"font-weight":700,fill:C.dk})})}
+function s3(){legend([["No reembolsable",C.dk],["Resto de reservas",C.lt]]);
+  const x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/100)*(H-M.t-M.b);yAx(100,25,y);xB(x);
+  B.forEach((b,i)=>{const v=D.nr[i],bw=W*.085;el("rect",{x:x(i)-bw/2,y:y(100),width:bw,height:y(0)-y(100),fill:C.lt,rx:3});
+    const r=el("rect",{x:x(i)-bw/2,width:bw,fill:C.dk,rx:3});grow(r,y(v),y(0)-y(v));
+    hov(r,`${b} días<br><b>${f1(v)}%</b> no reembolsables<br>${fn(D.nb[i])} reservas en el tramo`);
+    tx(f1(v)+"%",{x:x(i),y:y(v)-8,"text-anchor":"middle","font-size":13.5,"font-weight":700,fill:C.dk})});
+  const m=W<500;ann(x(5)-W*.05,y(66),x(4)+W*.02,y(80),m?["6 de cada 10"]:["6 de cada 10 reservas","a más de un año"],"end",C.acc);
+}
 
-function s5(){head("Porcentaje de reservas canceladas: residentes en Portugal frente a clientes de otros países","",[["Residentes en Portugal",C.acc],["Otros países",C.gr]]);
-  const y=v=>H-M.b-(v/70)*(H-M.t-M.b);yAx(70,10,y);
+function s5(){legend([["Residentes en Portugal",C.acc],["Otros países",C.gr]]);
+  const y=v=>H-M.b-(v/70)*(H-M.t-M.b);yAx(70,10,y);const pos=[];
   [["Todas las reservas",58.1,23.8],["Solo sin depósito",40.1,23.4]].forEach(([g,p,r],j)=>{const cx=W*(.33+j*.38);
-    [["Portugal",p,C.acc,-W*.062],["Resto",r,C.gr,W*.062]].forEach(([nm,v,c,dx])=>{const b=el("rect",{x:cx+dx-W*.053,width:W*.106,fill:c,rx:2});grow(b,y(v),H-M.b-y(v));
-      hov(b,`${nm} · ${g}<br><b>${f1(v)}%</b> canceladas`);tx(f1(v)+"%",{x:cx+dx,y:y(v)-8,"text-anchor":"middle","font-size":15,"font-weight":700,fill:C.dk})});
-    tx(g,{x:cx,y:H-M.b+22,"text-anchor":"middle","font-size":14,fill:C.dk})})}
+    [["Portugal",p,C.acc,-W*.062],["Otros países",r,C.gr,W*.062]].forEach(([nm,v,c,dx],k)=>{const b=el("rect",{x:cx+dx-W*.053,width:W*.106,fill:c,rx:3});grow(b,y(v),H-M.b-y(v));
+      hov(b,`${nm} · ${g}<br><b>${f1(v)}%</b> canceladas`);tx(f1(v)+"%",{x:cx+dx,y:y(v)-8,"text-anchor":"middle","font-size":14.5,"font-weight":700,fill:C.dk});if(k===0)pos.push([cx+dx,y(v)])});
+    tx(g,{x:cx,y:H-M.b+22,"text-anchor":"middle","font-size":13.5,fill:C.dk})});
+  const [a,b]=pos;el("path",{d:`M${a[0]+W*.06} ${a[1]-24} Q ${(a[0]+b[0])/2} ${a[1]-60} ${b[0]-6} ${b[1]-28}`,fill:"none",stroke:C.dk,"stroke-width":1.4,"stroke-dasharray":"4 3"});
+  el("path",{d:`M${b[0]-6} ${b[1]-28} l-8 -3 m8 3 l-2 -8`,stroke:C.dk,"stroke-width":1.4,fill:"none"});
+  tx("sin las no reembolsables",{x:(a[0]+b[0])/2,y:a[1]-50,"text-anchor":"middle","font-size":12.5,fill:C.dk})}
 
-function s6(){head("Reservas hechas con más de 90 días de antelación: peso en el total de reservas y en el total de cancelaciones","",[["Más de 90 días de antelación",C.acc],["90 días o menos",C.gr]]);
-  const mob=W<500,x0=mob?16:W*.29,x1=W-16,sc=v=>(v/100)*(x1-x0);
-  [["Todas las reservas",43.3,56.7],["Todas las cancelaciones",58.7,41.3]].forEach(([nm,a,b],j)=>{const yy=95+j*130,h=70;
-    tx(nm,mob?{x:x0,y:yy-10,"text-anchor":"start","font-size":14,fill:C.dk,"font-weight":600}:{x:x0-10,y:yy+h/2+6,"text-anchor":"end","font-size":16,fill:C.dk,"font-weight":600});
+function s6(){legend([["Más de 90 días de antelación",C.acc],["90 días o menos",C.gr]]);
+  setH(300);const mob=W<500,x0=mob?16:W*.3,x1=W-16,sc=v=>(v/100)*(x1-x0);
+  [["Todas las reservas",43.3,56.7],["Todas las cancelaciones",58.7,41.3]].forEach(([nm,a,b],j)=>{const yy=40+j*140,h=70;
+    tx(nm,mob?{x:x0,y:yy-10,"font-size":14,fill:C.dk,"font-weight":600}:{x:x0-10,y:yy+h/2+6,"text-anchor":"end","font-size":14,fill:C.dk,"font-weight":600});
     [[a,C.acc,0,"Más de 90 días"],[b,C.gr,a,"90 días o menos"]].forEach(([v,c,off,g])=>{const r=el("rect",{x:x0+sc(off),y:yy,height:h,width:0,fill:c});
       requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="width .6s ease";r.setAttribute("width",sc(v)-2)}));
       hov(r,`${g}<br><b>${f1(v)}%</b> de ${nm.toLowerCase()}`);
-      tx(Math.round(v)+"%",{x:x0+sc(off)+sc(v)/2,y:yy+h/2+8,"text-anchor":"middle","font-size":22,"font-weight":700,fill:"#fff"})})})}
+      tx(Math.round(v)+"%",{x:x0+sc(off)+sc(v)/2,y:yy+h/2+8,"text-anchor":"middle","font-size":22,"font-weight":800,fill:"#fff"})})});
+  const xa=x0+sc(43.3),xb=x0+sc(58.7);el("path",{d:`M${xa} 114 L${xa} 130 L${xb} 164 L${xb} 180`,fill:"none",stroke:C.dk,"stroke-width":1.4,"stroke-dasharray":"4 3"});
+  tx("+15 puntos",{x:xb+8,y:150,"font-size":13,"font-weight":700,fill:C.dk})}
 
+function method(){legend();svg.style.display="none";const h=document.getElementById("hx");h.style.display="block";
+  h.innerHTML=`<div><h3>Datos</h3><p>Antonio, Almeida y Nunes (2019), <i>Hotel booking demand datasets</i>, Data in Brief 22. 119.390 reservas, 32 variables.</p></div>
+  <div><h3>Variables usadas</h3><p>Antelación (<i>lead_time</i>), cancelación (<i>is_canceled</i>), tipo de depósito (<i>deposit_type</i>), país (<i>country</i>), precio medio por noche (<i>adr</i>) y noches.</p></div>
+  <div><h3>Limpieza</h3><p>Fuera reservas con 5 o más adultos, niños o bebés, ADR ≤ 0 o ≥ 1.000 € y estancias sin noches o sin personas. Quedan 117.395 (98,3%).</p></div>
+  <div><h3>Comprobaciones</h3><ul><li>Hotel y cancelación: chi-cuadrado = 2.231, p &lt; 0,001.</li><li>Antelación por tramos, por hotel y sin depósito.</li><li>Regresión logística: OR = 1,145 por cada 30 días.</li></ul></div>
+  <div><h3>Limitaciones</h3><ul><li>Dos hoteles y algo más de dos años: no se puede generalizar.</li><li>Asociación, no causalidad.</li><li>El motivo de las no reembolsables canceladas es una hipótesis.</li><li>Pocas reservas sin depósito a más de 365 días (1.261).</li></ul></div>`}
 
-function cover(){head("Cómo está organizada la historia","");
-  const st=[["Contexto","Cuánto se cancela",[1]],["Hallazgo","La antelación",[2]],["Comprobación","¿Se sostiene?",[3,4,5]],["Conclusión","Qué puede hacer",[6]]];
-  const m=W<500,bw=m?W-60:(W-60)/4-18,bh=m?62:120;
-  st.forEach(([t,sub,ns],i)=>{const x=m?30:30+i*((W-60)/4),y=m?20+i*84:110;
-    const g=document.createElementNS(NS,"g");svg.appendChild(g);g.style.cursor="pointer";g.addEventListener("click",()=>go(ns[0]));
-    const r=document.createElementNS(NS,"rect");Object.entries({x,y,width:bw,height:bh,rx:8,fill:i===1?C.acc:"#fff",stroke:i===1?C.acc:"#CFD4D9"}).forEach(([k,v])=>r.setAttribute(k,v));g.appendChild(r);
-    const T=(str,yy,fs,fw,col)=>{const e=document.createElementNS(NS,"text");Object.entries({x:x+bw/2,y:yy,"text-anchor":"middle","font-size":fs,"font-weight":fw,fill:col}).forEach(([k,v])=>e.setAttribute(k,v));e.textContent=str;g.appendChild(e)};
-    const fc=i===1?"#fff":C.dk;
-    if(m){T(t,y+26,16,700,fc);T(sub+" · pantalla"+(ns.length>1?"s ":" ")+ns.join(", "),y+46,12.5,400,i===1?"#fff":"#5C6670")}
-    else{T(t,y+44,16,700,fc);T(sub,y+68,13,400,i===1?"#fff":"#5C6670");T("Pantalla"+(ns.length>1?"s ":" ")+ns.join(", "),y+96,12,600,i===1?"#fff":"#8b939a")}
-    if(!m&&i<3){const ax=x+bw+3,ay=y+bh/2;el("path",{d:`M${ax} ${ay} l12 0 m-5 -5 l5 5 l-5 5`,stroke:"#9AA0A6","stroke-width":2,fill:"none"})}
-  })}
-function method(){head("Datos, método y limitaciones del análisis","");svg.style.display="none";const h=document.getElementById("hx");h.style.display="block";
-  h.innerHTML=`<h3>Datos</h3><p>Antonio, Almeida y Nunes (2019), <i>Hotel booking demand datasets</i>, Data in Brief 22. 119.390 reservas con 32 variables.</p>
-  <h3>Variables principales</h3><p>Antelación (<i>lead_time</i>): días entre la reserva y la llegada. Cancelación (<i>is_canceled</i>). Tipo de depósito (<i>deposit_type</i>). País (<i>country</i>). Precio medio por noche (<i>adr</i>).</p><h3>Limpieza</h3><p>Se quitan reservas con 5 o más adultos, niños o bebés, ADR ≤ 0 o ≥ 1.000 € y estancias sin noches o sin personas. Quedan 117.395 (98,3%).</p>
-  <h3>Comprobaciones</h3><ul><li>Hotel y cancelación: chi-cuadrado = 2.231, p &lt; 0,001.</li><li>Antelación por tramos, por hotel y solo sin depósito.</li><li>Regresión logística: OR = 1,145 por cada 30 días, con hotel, depósito, canal, cliente repetidor y peticiones especiales.</li></ul>
-  <h3>Limitaciones</h3><ul><li>Dos hoteles concretos y algo más de dos años: no se puede generalizar sin más.</li><li>Es una asociación, no una relación causal.</li><li>El motivo de las cancelaciones no reembolsables es una hipótesis.</li><li>El tramo de más de 365 días sin depósito tiene pocas reservas (1.261).</li></ul>`}
-const nav=document.getElementById("nav"),side=document.getElementById("side");
+const nav=document.getElementById("nav"),hero=document.getElementById("hero"),stats=document.getElementById("stats");
 P.forEach((p,i)=>{const b=document.createElement("button");b.innerHTML=(p.n?`<span>${p.n}</span>`:"")+p.tab;b.onclick=()=>go(i);nav.appendChild(b)});
-let cur=0;
+let cur=0;const prev=document.getElementById("prev"),next=document.getElementById("next");
 function go(i){cur=Math.max(0,Math.min(P.length-1,i));const p=P[cur];
   [...nav.children].forEach((b,j)=>b.classList.toggle("on",j===cur));nav.children[cur].scrollIntoView({block:"nearest",inline:"nearest"});
-  side.innerHTML=(p.q?`<div class="eyebrow">${p.q}</div>`:"")+(p.kpi?`<div class="kpi">${p.kpi}</div><div class="kpil">${p.kpil}</div>`:"")+`<h1>${p.h}</h1>`+p.p.map(t=>`<p>${t}</p>`).join("")+
-    (p.li?`<ul>${p.li.map(t=>`<li>${t}</li>`).join("")}</ul>`:"")+(p.note?`<p style="font-size:.88rem;color:#5C6670;margin-top:12px">${p.note}</p>`:"")+(p.next?`<p class="nextq">A continuación: ${p.next}</p>`:"");
-  side.classList.remove("fade");void side.offsetWidth;side.classList.add("fade");
-  svg.style.display="";document.getElementById("hx").style.display="none";while(svg.firstChild)svg.removeChild(svg.firstChild);tip.style.opacity=0;p.draw();cs.innerHTML=p.leer?`<b>Cómo leerlo:</b> ${p.leer}`:"";
+  hero.innerHTML=`<div class="q">${p.q}</div><h1>${p.h}</h1><p class="lead">${p.lead}</p>`;
+  stats.innerHTML=(p.stats||[]).map(([v,l,a])=>`<div class="card${a?" a":""}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")+
+    (p.acts?`<div class="card note"><div class="l" style="margin:0"><b>Propuesta para el hotel</b></div></div>`+p.acts.map((t,i)=>`<div class="card act"><div class="n">${i+1}</div><div class="l">${t}</div></div>`).join(""):"")+
+    (p.note?`<div class="card note"><div class="l" style="margin:0">${p.note}</div></div>`:"");
+  stats.style.display=(p.stats&&p.stats.length)||p.acts?"":"none";document.querySelector(".body").style.gridTemplateColumns=stats.style.display==="none"?"1fr":"";
+  [hero,stats].forEach(e=>{e.classList.remove("fade");void e.offsetWidth;e.classList.add("fade")});
+  ct.textContent=p.ct;cs.textContent=p.how;svg.style.display="";document.getElementById("hx").style.display="none";
+  while(svg.firstChild)svg.removeChild(svg.firstChild);dims();tip.style.opacity=0;p.draw();
   prev.disabled=cur===0;next.disabled=cur===P.length-1;document.getElementById("pos").textContent=`${cur+1} / ${P.length}`;
   history.replaceState(null,"","#"+(cur+1))}
-const prev=document.getElementById("prev"),next=document.getElementById("next");
 prev.onclick=()=>go(cur-1);next.onclick=()=>go(cur+1);
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
 dims();go((parseInt(location.hash.slice(1))||1)-1);
