@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PEC3 - Visualización · Análisis visual de las reservas de dos hoteles de Portugal</title>
 <style>
-:root{--acc:#C8553D;--gr:#A3A9AF;--dk:#1F2A33;--lt:#E3E6E9;--mut:#5C6670;--bg:#F6F5F2}
+:root{--acc:#1F3B5C;--gr:#A7B1BE;--dk:#0B1F3A;--lt:#E6E9EF;--mut:#2B2F36;--bg:#E6E9EF;--tx:#2B2F36}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--dk);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--tx);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
 .top{background:#fff;border-bottom:1px solid var(--lt);padding:12px 32px 0}
 .brand{font-size:.84rem;color:var(--mut);margin-bottom:8px}.brand b{color:var(--dk)}
 nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
@@ -17,7 +17,7 @@ nav button.on{color:var(--dk);border-bottom-color:var(--acc);font-weight:600}nav
 main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:26px 40px 10px}
 .hero .q{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700}
 .hero h1{font-size:2rem;line-height:1.15;margin:8px 0 8px;max-width:960px}
-.hero .lead{font-size:1.05rem;color:#3d4851;max-width:900px}
+.hero .lead{font-size:1.05rem;color:#2B2F36;max-width:900px}
 .body{display:grid;grid-template-columns:1fr 290px;gap:22px;margin-top:20px;align-items:start}
 .chart{background:#fff;border:1px solid var(--lt);border-radius:10px;padding:16px 18px 8px}
 .chart h2{font-size:.98rem;font-weight:600}
@@ -29,13 +29,13 @@ svg{width:100%;height:auto;display:block}
 .card{background:#fff;border:1px solid var(--lt);border-radius:10px;padding:14px 16px}
 .card .v{font-size:2.1rem;font-weight:800;line-height:1.05;color:var(--dk);letter-spacing:-.01em}
 .card.a .v{color:var(--acc)}
-.card .l{font-size:.86rem;color:#3d4851;margin-top:4px;line-height:1.4}
+.card .l{font-size:.86rem;color:#2B2F36;margin-top:4px;line-height:1.4}
 .card.act{display:flex;gap:12px;align-items:flex-start}.card.act .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .card.act .l{margin:0;font-size:.92rem;color:var(--dk)}
 .card.note{background:transparent;border-style:dashed}
-.hx{display:none;font-size:.92rem;line-height:1.5;color:#38434d;columns:2;column-gap:32px}.hx h3{font-size:.92rem;color:var(--dk);margin:0 0 4px;break-after:avoid}.hx div{break-inside:avoid;margin-bottom:14px}.hx ul{padding-left:18px}
+.hx{display:none;font-size:.92rem;line-height:1.5;color:#2B2F36;columns:2;column-gap:32px}.hx h3{font-size:.92rem;color:var(--dk);margin:0 0 4px;break-after:avoid}.hx div{break-inside:avoid;margin-bottom:14px}.hx ul{padding-left:18px}
 .bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:1240px;margin:0 auto;padding:12px 40px 18px}
-.src{font-size:.74rem;color:#8b939a}
+.src{font-size:.74rem;color:#2B2F36}
 .btns{display:flex;align-items:center;gap:10px;flex-shrink:0}.pos{font-size:.85rem;color:var(--mut);min-width:40px;text-align:center}
 .btns button{all:unset;cursor:pointer;padding:9px 18px;border-radius:6px;font-size:.9rem;font-weight:600;border:1px solid var(--lt);background:#fff}
 .btns .next{background:var(--dk);color:#fff;border-color:var(--dk)}.btns button:disabled{opacity:.35;cursor:default}
@@ -70,7 +70,7 @@ svg{width:100%;height:auto;display:block}
 </div>
 <div id="tip"></div>
 <script>
-const C={acc:"#C8553D",gr:"#A3A9AF",dk:"#1F2A33",lt:"#E3E6E9",mut:"#5C6670"};
+const C={acc:"#1F3B5C",gr:"#A7B1BE",dk:"#0B1F3A",lt:"#E6E9EF",mut:"#2B2F36"};
 const B=["0-7","8-30","31-90","91-180","181-365",">365"];
 const D={
   all:{city:[12.4,31.2,40.1,48.1,62.9,71.4],res:[6.5,22.1,32.7,37.6,41.4,46.9],ncity:[10012,12389,20649,18157,14190,2692],nres:[8589,6258,8643,8147,7232,437]},
@@ -130,7 +130,7 @@ function hov(n,h){n.style.cursor="pointer";const on=e=>{tip.innerHTML=h;tip.styl
   n.addEventListener("mousemove",on);n.addEventListener("mouseleave",()=>tip.style.opacity=0);n.addEventListener("touchstart",e=>on(e.touches[0]),{passive:true})}
 const ct=document.getElementById("ct"),cs=document.getElementById("cs"),lg=document.getElementById("lg");
 function legend(a){lg.innerHTML=(a||[]).map(([n,c,d])=>`<span><i style="background:${c}${d?";opacity:.45":""}"></i>${n}</span>`).join("")}
-function yAx(max,step,y){for(let v=0;v<=max;v+=step){el("line",{x1:M.l,x2:W-16,y1:y(v),y2:y(v),stroke:"#ECEEF0"});tx(v+"%",{x:M.l-8,y:y(v)+4,"text-anchor":"end",fill:C.mut,"font-size":12.5})}}
+function yAx(max,step,y){for(let v=0;v<=max;v+=step){el("line",{x1:M.l,x2:W-16,y1:y(v),y2:y(v),stroke:"#E6E9EF"});tx(v+"%",{x:M.l-8,y:y(v)+4,"text-anchor":"end",fill:C.mut,"font-size":12.5})}}
 function xB(x){B.forEach((b,i)=>tx(b,{x:x(i),y:H-M.b+20,"text-anchor":"middle",fill:C.mut,"font-size":12.5}));tx("Días entre la reserva y la llegada",{x:(M.l+W-M.r)/2+20,y:H-4,"text-anchor":"middle",fill:C.mut,"font-size":12.5})}
 function grow(r,y,h){r.setAttribute("y",y+h);r.setAttribute("height",0);requestAnimationFrame(()=>requestAnimationFrame(()=>{r.style.transition="all .55s ease";r.setAttribute("y",y);r.setAttribute("height",h)}))}
 /* anotación: texto en (tx,ty) con línea hacia el punto (px,py) */
@@ -141,7 +141,7 @@ function cover(){legend();const m=W<500;
   const st=[["Contexto","¿Cuántas se cancelan?","1"],["Hallazgo","La antelación","2"],["Comprobación","¿Se sostiene?","3 · 4 · 5"],["Conclusión","Qué puede hacer el hotel","6"]],jump=[1,2,3,6];
   st.forEach(([t,sub,ns],i)=>{const bw=m?W-40:(W-40)/4-16,bh=m?70:150,x=m?20:20+i*((W-40)/4),y=m?14+i*86:100;
     const g=el("g",{});g.style.cursor="pointer";g.addEventListener("click",()=>go(jump[i]));const hl=i===1;
-    el("rect",{x,y,width:bw,height:bh,rx:10,fill:hl?C.acc:"#fff",stroke:hl?C.acc:"#CFD4D9"},g);
+    el("rect",{x,y,width:bw,height:bh,rx:10,fill:hl?C.acc:"#fff",stroke:hl?C.acc:"#A7B1BE"},g);
     const c1=hl?"#fff":C.dk,c2=hl?"#fff":C.mut,cx=x+bw/2;
     if(m){tx(t,{x:cx,y:y+30,"text-anchor":"middle","font-size":16,"font-weight":700,fill:c1},g);tx(sub+" · pantalla "+ns,{x:cx,y:y+52,"text-anchor":"middle","font-size":12.5,fill:c2},g)}
     else{tx("Pantalla "+ns,{x:cx,y:y+34,"text-anchor":"middle","font-size":12,"font-weight":600,fill:c2},g);tx(t,{x:cx,y:y+74,"text-anchor":"middle","font-size":17,"font-weight":700,fill:c1},g);tx(sub,{x:cx,y:y+100,"text-anchor":"middle","font-size":12.5,fill:c2},g)}
@@ -163,7 +163,7 @@ function s1(){legend([["Cancelada",C.acc],["No cancelada",C.lt]]);const m=W<500;
 
 function lines(mode){
   const src=D[mode],max=80,x=i=>M.l+34+i*((W-M.r-M.l-50)/5),y=v=>H-M.b-(v/max)*(H-M.t-M.b);
-  legend(mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Todas las reservas","#999",1]]);
+  legend(mode==="all"?[["Hotel de ciudad",C.acc],["Resort",C.gr]]:[["Hotel de ciudad",C.acc],["Resort",C.gr],["Todas las reservas","#A7B1BE",1]]);
   const sx=(x(2)+x(3))/2;el("rect",{x:sx,y:M.t,width:W-16-sx,height:H-M.b-M.t,fill:C.acc,opacity:.06});
   tx("Más de 90 días",{x:W-22,y:H-M.b-10,"text-anchor":"end","font-size":12.5,fill:C.acc,"font-weight":700});
   yAx(max,20,y);xB(x);
@@ -173,7 +173,7 @@ function lines(mode){
     const ln=el("polyline",{fill:"none",stroke:c,"stroke-width":3.2,"stroke-linejoin":"round",points:str(pts(D.all,k))});
     const done=()=>{src[k].forEach((v,i)=>{if(v==null)return;const d=el("circle",{cx:x(i),cy:y(v),r:6,fill:c,stroke:"#fff","stroke-width":2});
         hov(d,`${nm} · ${B[i]} días<br><b>${f1(v)}%</b> canceladas<br>${fn(src[nk][i])} reservas`)});
-      const L=src[k].reduce((a,v,i)=>v==null?a:i,0);tx(`${sh} ${f1(src[k][L])}%`,{x:x(L)+9,y:y(src[k][L])+5,fill:c,"font-size":W<500?12.5:14,"font-weight":700})};
+      const L=src[k].reduce((a,v,i)=>v==null?a:i,0);tx(`${sh} ${f1(src[k][L])}%`,{x:x(L)+9,y:y(src[k][L])+5,fill:k==="res"?C.mut:c,"font-size":W<500?12.5:14,"font-weight":700})};
     if(mode==="all"){const L0=ln.getTotalLength();ln.style.strokeDasharray=L0;ln.style.strokeDashoffset=L0;requestAnimationFrame(()=>requestAnimationFrame(()=>{ln.style.transition="stroke-dashoffset 1.2s ease";ln.style.strokeDashoffset=0}));setTimeout(done,1000)}
     else{const A=pts(D.all,k).slice(0,5),Bp=pts(D.nod,k),t0=performance.now()+200;
       (function st(t){let p=Math.max(0,Math.min(1,(t-t0)/1000));p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
