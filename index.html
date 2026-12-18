@@ -107,7 +107,7 @@ const P=[
   stats:[["12% → 43%","hotel de ciudad, de la última semana a 181-365 días",1],["6% → 36%","resort, mismos tramos"],["× 1,145","odds de cancelar por cada 30 días más de antelación (regresión logística con hotel, depósito, canal y tipo de cliente)"]],draw:()=>lines("nod")},
  {tab:"Descarte",n:5,q:"¿Cancelan más los clientes de algún país?",
   h:"Portugal parece cancelar más, pero el dato del país no es fiable",
-  lead:"El hotel suele registrar el país en el check-in, y una reserva cancelada nunca llega a él.",
+  lead:"El hotel muchas veces no conoce el país correcto del cliente hasta el check-in, y una reserva cancelada nunca llega a él.",
   ct:"Porcentaje de reservas canceladas: residentes en Portugal frente a otros países",how:"Izquierda: todas las reservas. Derecha: solo reservas sin depósito.",
   stats:[["97%","de las reservas no reembolsables figura como Portugal",1],["58% → 40%","cancelación de Portugal al quitar las no reembolsables"]],
   note:"Descartado: no se puede separar el comportamiento del cliente de un error de registro.",draw:s5},
